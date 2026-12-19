@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RecallOS - Context Export</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#271813",
+                        "secondary-container": "#cd4802",
+                        "on-surface": "#fadcd4",
+                        "on-tertiary": "#00344f",
+                        "on-secondary": "#5b1b00",
+                        "surface-container-lowest": "#180b07",
+                        "outline": "#ab897f",
+                        "on-tertiary-container": "#002e47",
+                        "on-background": "#fadcd4",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary-fixed": "#380d00",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "surface-bright": "#47352f",
+                        "on-primary": "#5e1700",
+                        "inverse-on-surface": "#3e2c27",
+                        "tertiary-container": "#009ae1",
+                        "surface-container": "#2c1c17",
+                        "surface-tint": "#ffb59e",
+                        "secondary-fixed": "#ffdbcf",
+                        "surface-dim": "#1e100b",
+                        "inverse-primary": "#ae3200",
+                        "on-tertiary-fixed": "#001e30",
+                        "error-container": "#93000a",
+                        "tertiary": "#8ecdff",
+                        "on-primary-fixed": "#3a0b00",
+                        "surface-variant": "#43312b",
+                        "on-primary-container": "#541400",
+                        "outline-variant": "#5b4038",
+                        "inverse-surface": "#fadcd4",
+                        "primary": "#ffb59e",
+                        "surface": "#1e100b",
+                        "surface-container-high": "#372621",
+                        "primary-fixed": "#ffdbd0",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#e4beb3",
+                        "tertiary-fixed": "#cbe6ff",
+                        "primary-container": "#ff5a1f",
+                        "on-error-container": "#ffdad6",
+                        "background": "#1e100b",
+                        "surface-container-highest": "#43312b",
+                        "primary-fixed-dim": "#ffb59e",
+                        "tertiary-fixed-dim": "#8ecdff",
+                        "secondary": "#ffb59a",
+                        "on-tertiary-fixed-variant": "#004b71",
+                        "on-primary-fixed-variant": "#852400",
+                        "on-secondary-fixed-variant": "#802900"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "2rem",
+                        "xl": "4rem",
+                        "sm": "1rem",
+                        "md": "1.5rem",
+                        "xs": "0.5rem",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Geist"],
+                        "display-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "label-caps": ["JetBrains Mono"],
+                        "headline-sm": ["Geist"],
+                        "mono-stats": ["JetBrains Mono"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "mono-stats": ["14px", { "lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body {
+            background-color: #050505;
+        }
+        .glass-panel {
+            background: rgba(11, 11, 11, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .glass-panel-active {
+            background: rgba(255, 90, 31, 0.05);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 90, 31, 0.3);
+            box-shadow: 0 0 20px rgba(255, 90, 31, 0.1);
+        }
+        .terminal-code {
+            color: #fadcd4;
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+        }
+        .terminal-key {
+            color: #8ecdff;
+        }
+        .terminal-string {
+            color: #ffb59e;
+        }
+        /* Custom scrollbar for terminal */
+        .terminal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-sm antialiased h-screen overflow-hidden flex">
+<!-- SideNavBar -->
+<nav class="bg-surface-container-lowest dark:bg-surface-container-lowest h-screen w-64 fixed left-0 top-0 backdrop-blur-xl border-r border-outline-variant/20 shadow-2xl z-50 hidden md:flex flex-col h-full py-md px-xs">
+<div class="px-4 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-gradient-to-br from-[#FF5A1F] to-[#FF6B2C] flex items-center justify-center shadow-[0_0_15px_rgba(255,90,31,0.4)]">
+<span class="material-symbols-outlined text-white text-sm" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h1 class="font-display-lg text-display-lg text-primary dark:text-primary tracking-tighter" style="font-size: 24px;">RecallOS</h1>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-widest font-label-caps mt-1">AI Productivity</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-[#0B0B0B] border border-outline-variant/20 rounded-lg py-2 pl-9 pr-8 text-body-sm text-on-surface focus:outline-none focus:border-primary/50 focus:ring-1 focus:ring-primary/50 transition-all shadow-inner placeholder:text-on-surface-variant/50" placeholder="Search..." type="text"/>
+<div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
+<span class="text-[10px] text-on-surface-variant border border-outline-variant/20 rounded px-1.5 py-0.5 font-mono-stats">⌘</span>
+<span class="text-[10px] text-on-surface-variant border border-outline-variant/20 rounded px-1.5 py-0.5 font-mono-stats">K</span>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto">
+<p class="px-4 text-[10px] font-label-caps text-on-surface-variant/50 mb-2 uppercase tracking-widest">Main</p>
+<ul class="space-y-1 mb-6">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 rounded-lg mx-2 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">dashboard</span>
+<span class="font-headline-sm text-headline-sm text-sm">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 rounded-lg mx-2 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">list_alt</span>
+<span class="font-headline-sm text-headline-sm text-sm">Task Feed</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 rounded-lg mx-2 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">timeline</span>
+<span class="font-headline-sm text-headline-sm text-sm">Timeline</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 rounded-lg mx-2 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">folder_open</span>
+<span class="font-headline-sm text-headline-sm text-sm">Projects</span>
+</a>
+</li>
+</ul>
+<p class="px-4 text-[10px] font-label-caps text-on-surface-variant/50 mb-2 uppercase tracking-widest">System</p>
+<ul class="space-y-1 mb-6">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container/20 text-primary border-l-2 border-primary rounded-r-lg mr-2 scale-95 active:scale-90 transition-transform shadow-[inset_0_0_20px_rgba(255,90,31,0.05)]" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">extension</span>
+<span class="font-headline-sm text-headline-sm text-sm">Integrations</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 rounded-lg mx-2 scale-95 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined text-lg">insights</span>
+<span class="font-headline-sm text-headline-sm text-sm">Analytics</span>
+</a>
+</li>
+</ul>
+</div>
+<div class="mt-auto pt-4 border-t border-outline-variant/10">
+<div class="mx-4 mb-4 p-4 glass-panel rounded-xl relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 to-transparent pointer-events-none"></div>
+<div class="relative z-10">
+<p class="font-headline-sm text-sm text-on-surface mb-1">Upgrade Pro! 👑</p>
+<p class="text-xs text-on-surface-variant mb-3 leading-relaxed">Higher productivity with better organization.</p>
+<button class="w-full bg-gradient-to-r from-[#FF5A1F] to-[#FF6B2C] hover:from-[#ff6b2c] hover:to-[#ff7b42] text-white text-xs font-semibold py-2 px-4 rounded-lg transition-all shadow-[0_0_15px_rgba(255,90,31,0.3)]">
+                        Upgrade Pro
+                    </button>
+</div>
+</div>
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined text-sm">settings</span>
+<span class="font-label-caps text-[10px]">Settings</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined text-sm">help_outline</span>
+<span class="font-label-caps text-[10px]">Support</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 mx-2 rounded-lg mt-2" href="#">
+<span class="material-symbols-outlined text-sm">logout</span>
+<span class="font-label-caps text-[10px]">Logout</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:ml-64 relative min-h-screen">
+<!-- TopAppBar -->
+<header class="bg-surface-dim/80 dark:bg-surface-dim/80 docked full-width top-0 sticky z-40 backdrop-blur-md border-b border-outline-variant/10 flat no shadows flex justify-between items-center w-full px-lg py-sm">
+<div class="flex items-center gap-4">
+<div class="flex items-center text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-sm mr-2 cursor-pointer hover:text-on-surface transition-colors">arrow_back</span>
+<span class="material-symbols-outlined text-sm mr-2 cursor-pointer hover:text-on-surface transition-colors">arrow_forward</span>
+<span class="mx-2 text-outline-variant">/</span>
+<span class="hover:text-on-surface cursor-pointer transition-colors">RecallOS</span>
+<span class="mx-2 text-outline-variant">/</span>
+<span class="text-on-surface font-medium">Export Context</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-headline-sm text-sm" href="#">Workspaces</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-headline-sm text-sm" href="#">Activity</a>
+<a class="text-primary font-bold border-b-2 border-primary pb-1 font-headline-sm text-sm" href="#">Export</a>
+</nav>
+<div class="flex items-center gap-3 border-l border-outline-variant/20 pl-6">
+<button class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors focus-within:ring-2 focus-within:ring-primary/50">
+<span class="material-symbols-outlined text-sm">help</span>
+</button>
+<button class="w-8 h-8 rounded-full glass-panel flex items-center justify-center text-on-surface-variant hover:text-primary transition-colors focus-within:ring-2 focus-within:ring-primary/50 relative">
+<span class="material-symbols-outlined text-sm">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-primary rounded-full border border-surface-dim"></span>
+</button>
+<button class="bg-gradient-to-r from-[#FF5A1F] to-[#FF6B2C] text-white text-xs font-medium px-4 py-1.5 rounded-lg shadow-[0_0_10px_rgba(255,90,31,0.3)] hover:shadow-[0_0_15px_rgba(255,90,31,0.5)] transition-all flex items-center gap-2">
+<span>Share</span>
+<span class="material-symbols-outlined text-[14px]">share</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container overflow-hidden border border-outline-variant/30 ml-2">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Abstract gradient avatar image with warm orange and deep brown tones, minimalist and modern, suitable for a sophisticated user profile placeholder." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp6QLo6HfI3yxIteLGhlLZ8HmK1zwvPHi6hDBX_xngpGE2nTfkn_5E11A7lhfBVfdYViBkY2nujnHV_DmS_sbpAZ_LuyYQiTtI8HjivXcWl73BIWd3vqCfcyfzh-P4H5JG_6Gbgl2cUvin7s_sjZjapCboJhGGGx5oElWXCR_Bww7BgO4s1oqHKdne6Wb_oLeznAb4SNqfPtYE9LjylTEh2sZ_oH15GTHjTMQTYJlzPb_lNhxr8LvNV1Yn4UpgyaQ3jBZ2sAM6nzSh"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="flex-1 p-lg overflow-y-auto">
+<div class="mb-8 flex justify-between items-end">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-2">Export Context payload</h2>
+<p class="text-on-surface-variant text-body-sm">Select neural nodes to package for external AI processing.</p>
+</div>
+<div class="flex gap-3">
+<button class="glass-panel text-on-surface px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[16px]">history</span>
+                        Presets
+                        <span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button class="glass-panel text-on-surface px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+                        Configure
+                    </button>
+</div>
+</div>
+<!-- Main Layout Grid -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-md h-[calc(100vh-220px)]">
+<!-- Left Column: Context Selection (5 cols) -->
+<div class="xl:col-span-5 flex flex-col gap-4">
+<!-- Search/Filter -->
+<div class="glass-panel rounded-xl p-4 flex items-center justify-between">
+<div class="flex items-center gap-2 text-on-surface-variant w-full">
+<span class="material-symbols-outlined text-[18px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-full placeholder:text-outline-variant text-on-surface" placeholder="Search memory nodes..." type="text"/>
+</div>
+</div>
+<!-- Categories -->
+<div class="flex gap-2 mb-2">
+<span class="px-3 py-1 rounded-full bg-primary/10 text-primary border border-primary/20 text-xs font-mono-stats">All Nodes (24)</span>
+<span class="px-3 py-1 rounded-full glass-panel text-on-surface-variant text-xs font-mono-stats cursor-pointer hover:text-on-surface">Active (12)</span>
+<span class="px-3 py-1 rounded-full glass-panel text-on-surface-variant text-xs font-mono-stats cursor-pointer hover:text-on-surface">Archived (12)</span>
+</div>
+<!-- Context Cards List -->
+<div class="flex-1 overflow-y-auto space-y-3 pr-2 terminal-scroll">
+<!-- Card 1 (Active) -->
+<div class="glass-panel-active rounded-xl p-4 cursor-pointer relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary"></div>
+<div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface text-[20px]">folder_special</span>
+</div>
+<div>
+<h3 class="text-on-surface font-headline-sm text-sm mb-1 flex items-center gap-2">
+                                        Project Alpha: Quantum UI
+                                        <span class="px-2 py-0.5 rounded bg-surface-container text-[10px] text-on-surface-variant font-mono-stats border border-outline-variant/20">98% REL</span>
+</h3>
+<p class="text-on-surface-variant text-xs mb-3 line-clamp-2">Recent design system documentation, component specifications, and user feedback regarding the glassmorphic implementation.</p>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-label-caps px-2 py-1 bg-surface-dim rounded text-on-surface-variant border border-outline-variant/10">3 Docs</span>
+<span class="text-[10px] font-label-caps px-2 py-1 bg-surface-dim rounded text-on-surface-variant border border-outline-variant/10">14 Snippets</span>
+<span class="text-[10px] font-label-caps px-2 py-1 bg-surface-dim rounded text-on-surface-variant border border-outline-variant/10">Last mod: 2h ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 (Active) -->
+<div class="glass-panel-active rounded-xl p-4 cursor-pointer relative overflow-hidden group">
+<div class="absolute left-0 top-0 bottom-0 w-[2px] bg-primary"></div>
+<div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high border border-outline-variant/30 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-on-surface text-[20px]">psychology</span>
+</div>
+<div>
+<h3 class="text-on-surface font-headline-sm text-sm mb-1 flex items-center gap-2">
+                                        User Persona: "The Builder"
+                                        <span class="px-2 py-0.5 rounded bg-surface-container text-[10px] text-on-surface-variant font-mono-stats border border-outline-variant/20">85% REL</span>
+</h3>
+<p class="text-on-surface-variant text-xs mb-3 line-clamp-2">Behavioral patterns, preferred workflows, and pain points for senior developers interacting with the platform.</p>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-label-caps px-2 py-1 bg-surface-dim rounded text-on-surface-variant border border-outline-variant/10">1 Profile</span>
+<span class="text-[10px] font-label-caps px-2 py-1 bg-surface-dim rounded text-on-surface-variant border border-outline-variant/10">Notes</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 (Inactive) -->
+<div class="glass-panel rounded-xl p-4 cursor-pointer hover:bg-surface-container-highest/30 transition-colors border-transparent hover:border-outline-variant/30 relative group">
+<div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">add_circle</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-[#0B0B0B] border border-outline-variant/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">code</span>
+</div>
+<div>
+<h3 class="text-on-surface-variant font-headline-sm text-sm mb-1">Tailwind Config V4 Beta</h3>
+<p class="text-outline-variant text-xs mb-3 line-clamp-2">Proposed changes to the token system, including new semantic color mappings and responsive fluid spacing scales.</p>
+<div class="flex flex-wrap gap-2">
+<span class="text-[10px] font-label-caps px-2 py-1 bg-[#050505] rounded text-outline-variant border border-outline-variant/10">1 JSON</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 4 (Inactive) -->
+<div class="glass-panel rounded-xl p-4 cursor-pointer hover:bg-surface-container-highest/30 transition-colors border-transparent hover:border-outline-variant/30 relative group">
+<div class="absolute top-0 right-0 p-4 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">add_circle</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded-lg bg-[#0B0B0B] border border-outline-variant/20 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline-variant text-[20px]">chat</span>
+</div>
+<div>
+<h3 class="text-on-surface-variant font-headline-sm text-sm mb-1">Meeting Transcript: Q3 Goals</h3>
+<p class="text-outline-variant text-xs mb-3 line-clamp-2">Discussion with engineering lead regarding timeline constraints for the new export module.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Terminal Preview & Actions (7 cols) -->
+<div class="xl:col-span-7 flex flex-col gap-4 h-full">
+<!-- Terminal Window -->
+<div class="glass-panel rounded-xl flex flex-col flex-1 overflow-hidden border border-outline-variant/20 shadow-[0_10px_40px_rgba(0,0,0,0.5)]">
+<!-- Terminal Header -->
+<div class="bg-[#0B0B0B] px-4 py-2 border-b border-outline-variant/20 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-2">
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-outline-variant/40"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant/40"></div>
+<div class="w-3 h-3 rounded-full bg-outline-variant/40"></div>
+</div>
+<span class="text-xs font-mono-stats text-on-surface-variant ml-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">terminal</span>
+                                    context_payload.json
+                                </span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-[10px] text-primary/80 font-mono-stats flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
+                                    Live Sync
+                                </span>
+<div class="flex bg-surface-container-low rounded-lg p-0.5 border border-outline-variant/10">
+<button class="px-2 py-1 rounded text-[10px] font-label-caps bg-surface-variant text-on-surface shadow-sm">JSON</button>
+<button class="px-2 py-1 rounded text-[10px] font-label-caps text-on-surface-variant hover:text-on-surface transition-colors">Markdown</button>
+</div>
+</div>
+</div>
+<!-- Terminal Body (Code) -->
+<div class="bg-[#050505] p-4 flex-1 overflow-y-auto terminal-scroll font-mono-stats text-[13px] leading-relaxed relative">
+<!-- Background gradient glow -->
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/5 via-transparent to-transparent pointer-events-none"></div>
+<pre class="terminal-code m-0 relative z-10"><code>{
+  <span class="terminal-key">"system_prompt"</span>: <span class="terminal-string">"You are an expert UI/UX engineer assisting with the RecallOS platform. Use the provided context to generate precise, production-ready code."</span>,
+  <span class="terminal-key">"context_window"</span>: {
+    <span class="terminal-key">"timestamp"</span>: <span class="terminal-string">"2023-10-27T14:32:01Z"</span>,
+    <span class="terminal-key">"relevance_threshold"</span>: 0.85,
+    <span class="terminal-key">"nodes_included"</span>: 2
+  },
+  <span class="terminal-key">"memory_payload"</span>: [
+    {
+      <span class="terminal-key">"id"</span>: <span class="terminal-string">"mem_alpha_773"</span>,
+      <span class="terminal-key">"type"</span>: <span class="terminal-string">"project_spec"</span>,
+      <span class="terminal-key">"title"</span>: <span class="terminal-string">"Project Alpha: Quantum UI"</span>,
+      <span class="terminal-key">"content"</span>: {
+        <span class="terminal-key">"design_system"</span>: <span class="terminal-string">"Cyber-Minimalist and Glassmorphic aesthetic. Fluid Grid model with 4px baseline. Deep obsidian voids (#050505) with translucent glass layers (blur 20px-40px)."</span>,
+        <span class="terminal-key">"colors"</span>: {
+          <span class="terminal-key">"primary"</span>: <span class="terminal-string">"#FF5A1F"</span>,
+          <span class="terminal-key">"surface"</span>: <span class="terminal-string">"#0B0B0B"</span>
+        }
+      }
+    },
+    {
+      <span class="terminal-key">"id"</span>: <span class="terminal-string">"mem_persona_012"</span>,
+      <span class="terminal-key">"type"</span>: <span class="terminal-string">"user_research"</span>,
+      <span class="terminal-key">"title"</span>: <span class="terminal-string">"User Persona: The Builder"</span>,
+      <span class="terminal-key">"content"</span>: <span class="terminal-string">"Prefers dense information displays, high contrast for active elements, and terminal-like interfaces for complex configurations. Expects sub-100ms interaction latency."</span>
+    }
+  ],
+  <span class="terminal-key">"active_intent"</span>: <span class="terminal-string">"Generate a new export modal component matching the exact specifications of Project Alpha while catering to 'The Builder' persona."</span>
+}</code></pre>
+<!-- Blinking cursor -->
+<div class="inline-block w-2 h-4 bg-primary/70 animate-pulse ml-1 align-middle mt-1"></div>
+</div>
+<!-- Token count footer -->
+<div class="bg-[#0B0B0B] px-4 py-2 border-t border-outline-variant/20 flex justify-between items-center shrink-0">
+<span class="text-xs text-outline-variant font-mono-stats flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">data_usage</span>
+                                Est. Tokens: 4,250 / 128,000
+                            </span>
+<div class="w-32 h-1.5 bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-[#FF5A1F] to-[#FF6B2C] w-[3%] rounded-full shadow-[0_0_5px_rgba(255,90,31,0.5)]"></div>
+</div>
+</div>
+</div>
+<!-- Action Bar -->
+<div class="glass-panel rounded-xl p-4 flex items-center justify-between shrink-0">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center border border-outline-variant/20 relative">
+<img alt="ChatGPT Logo" class="w-6 h-6" data-alt="Minimalist flat icon representing an AI language model, rendered in simple white against a dark background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAypBg36Yn_g6SF-_53uzwy1tJVOsVLSmbDVYaEtO9SZ8UGtlNbieX94QPUuslbctv62UEzdjZUXRBSeJZF6Bxx22qnyjjVQMoXiqHCjs-cLFpN0DH2oAV5W_EuE3zZLWffiN8FgmN_-wKbvGrk3nbRCnzu0B_6_UR8pL7Z8ufVoB3oWbFhgz8I1RObkrmpc3BFSj_zWeaeCo2BCPragIwY2jH0860cUU8GeWoakSr46vvzVQ2F8lA7Z_WoYwTcW3yf0CRopt7zkGSW" style="filter: invert(1) opacity(0.7);"/>
+</div>
+<div>
+<p class="text-sm font-medium text-on-surface">Target Model</p>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+                                    GPT-4o 
+                                    <span class="material-symbols-outlined text-[12px] cursor-pointer hover:text-on-surface">expand_more</span>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2.5 rounded-lg border border-outline-variant/30 text-on-surface-variant hover:text-on-surface hover:border-outline-variant/60 hover:bg-surface-container transition-all text-sm font-medium flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                Download
+                            </button>
+<button class="px-6 py-2.5 rounded-lg bg-on-surface text-surface-container-lowest hover:bg-white transition-all text-sm font-bold flex items-center gap-2 shadow-[0_0_20px_rgba(250,220,212,0.1)]">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+                                Copy Context
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

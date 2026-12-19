@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>RecallOS - Skill Intelligence</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#271813",
+                        "secondary-container": "#cd4802",
+                        "on-surface": "#fadcd4",
+                        "on-tertiary": "#00344f",
+                        "on-secondary": "#5b1b00",
+                        "surface-container-lowest": "#180b07",
+                        "outline": "#ab897f",
+                        "on-tertiary-container": "#002e47",
+                        "on-background": "#fadcd4",
+                        "on-secondary-container": "#fffbff",
+                        "on-secondary-fixed": "#380d00",
+                        "secondary-fixed-dim": "#ffb59a",
+                        "surface-bright": "#47352f",
+                        "on-primary": "#5e1700",
+                        "inverse-on-surface": "#3e2c27",
+                        "tertiary-container": "#009ae1",
+                        "surface-container": "#2c1c17",
+                        "surface-tint": "#ffb59e",
+                        "secondary-fixed": "#ffdbcf",
+                        "surface-dim": "#1e100b",
+                        "inverse-primary": "#ae3200",
+                        "on-tertiary-fixed": "#001e30",
+                        "error-container": "#93000a",
+                        "tertiary": "#8ecdff",
+                        "on-primary-fixed": "#3a0b00",
+                        "surface-variant": "#43312b",
+                        "on-primary-container": "#541400",
+                        "outline-variant": "#5b4038",
+                        "inverse-surface": "#fadcd4",
+                        "primary": "#ffb59e",
+                        "surface": "#1e100b",
+                        "surface-container-high": "#372621",
+                        "primary-fixed": "#ffdbd0",
+                        "error": "#ffb4ab",
+                        "on-error": "#690005",
+                        "on-surface-variant": "#e4beb3",
+                        "tertiary-fixed": "#cbe6ff",
+                        "primary-container": "#ff5a1f",
+                        "on-error-container": "#ffdad6",
+                        "background": "#1e100b",
+                        "surface-container-highest": "#43312b",
+                        "primary-fixed-dim": "#ffb59e",
+                        "tertiary-fixed-dim": "#8ecdff",
+                        "secondary": "#ffb59a",
+                        "on-tertiary-fixed-variant": "#004b71",
+                        "on-primary-fixed-variant": "#852400",
+                        "on-secondary-fixed-variant": "#802900"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "2rem",
+                        "xl": "4rem",
+                        "sm": "1rem",
+                        "md": "1.5rem",
+                        "xs": "0.5rem",
+                        "gutter": "24px",
+                        "base": "4px",
+                        "margin": "32px"
+                    },
+                    "fontFamily": {
+                        "body-sm": ["Geist", "sans-serif"],
+                        "display-lg": ["Geist", "sans-serif"],
+                        "body-md": ["Geist", "sans-serif"],
+                        "headline-lg": ["Geist", "sans-serif"],
+                        "label-caps": ["JetBrains Mono", "monospace"],
+                        "headline-sm": ["Geist", "sans-serif"],
+                        "mono-stats": ["JetBrains Mono", "monospace"]
+                    },
+                    "fontSize": {
+                        "body-sm": ["14px", { "lineHeight": "1.5", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "display-lg": ["48px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "letterSpacing": "0em", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "label-caps": ["12px", { "lineHeight": "1", "letterSpacing": "0.1em", "fontWeight": "500" }],
+                        "headline-sm": ["20px", { "lineHeight": "1.4", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+                        "mono-stats": ["14px", { "lineHeight": "1", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { background-color: #050505; color: #fadcd4; }
+        .glass-panel {
+            background: rgba(11, 11, 11, 0.6);
+            backdrop-filter: blur(32px);
+            -webkit-backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .ai-insight-glow {
+            position: relative;
+            overflow: hidden;
+        }
+        .ai-insight-glow::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 90, 31, 0.5), transparent);
+        }
+        .ai-insight-glow::after {
+            content: '';
+            position: absolute;
+            bottom: -20px; right: -20px; width: 100px; height: 100px;
+            background: radial-gradient(circle, rgba(255, 90, 31, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, #FF5A1F, #FF6B2C);
+            box-shadow: 0 4px 15px rgba(255, 90, 31, 0.2);
+        }
+        
+        /* Custom Scrollbar for sleek look */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #372621; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #5b4038; }
+    </style>
+</head>
+<body class="antialiased min-h-screen font-body-md text-body-md flex">
+<!-- JSON: SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-surface-container-lowest dark:bg-surface-container-lowest backdrop-blur-xl border-r border-outline-variant/20 shadow-2xl flex flex-col py-md px-xs z-50">
+<!-- Header / Logo -->
+<div class="px-4 py-4 mb-6 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-surface-container-highest flex items-center justify-center border border-outline-variant/30">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">neurology</span>
+</div>
+<div>
+<h1 class="font-display-lg text-display-lg text-primary dark:text-primary tracking-tighter" style="font-size: 24px;">RecallOS</h1>
+<p class="font-label-caps text-label-caps text-on-surface-variant">AI Productivity</p>
+</div>
+</div>
+<!-- Main Navigation -->
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 scale-95 active:scale-90 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-headline-sm text-headline-sm" style="font-size: 15px;">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 scale-95 active:scale-90 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+<span class="font-headline-sm text-headline-sm" style="font-size: 15px;">Task Feed</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 scale-95 active:scale-90 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">timeline</span>
+<span class="font-headline-sm text-headline-sm" style="font-size: 15px;">Timeline</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 scale-95 active:scale-90 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">folder_open</span>
+<span class="font-headline-sm text-headline-sm" style="font-size: 15px;">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 scale-95 active:scale-90 transition-transform rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">extension</span>
+<span class="font-headline-sm text-headline-sm" style="font-size: 15px;">Integrations</span>
+</a>
+<!-- Active State: Analytics (Skill Intelligence aligns best here) -->
+<a class="flex items-center gap-3 px-4 py-3 bg-secondary-container/20 text-primary border-l-2 border-primary rounded-r-lg" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">insights</span>
+<span class="font-headline-sm text-headline-sm" style="font-size: 15px;">Analytics</span>
+</a>
+</nav>
+<!-- CTA & Footer -->
+<div class="mt-auto space-y-4 pt-6 border-t border-outline-variant/10">
+<div class="px-4">
+<button class="w-full py-2 px-4 rounded-lg btn-primary-gradient text-white font-label-caps text-label-caps flex items-center justify-center gap-2 hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+                    Upgrade Pro
+                </button>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span class="font-body-sm text-body-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[18px]">help_outline</span>
+<span class="font-body-sm text-body-sm">Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-on-surface-variant hover:bg-surface-container-highest/50 transition-colors duration-200 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[18px]">logout</span>
+<span class="font-body-sm text-body-sm">Logout</span>
+</a>
+</nav>
+</div>
+</aside>
+<!-- Main Workspace Area -->
+<div class="flex-1 flex flex-col min-h-screen pl-64">
+<!-- JSON: TopAppBar -->
+<header class="bg-surface-dim/80 dark:bg-surface-dim/80 backdrop-blur-md border-b border-outline-variant/10 docked full-width top-0 sticky z-40 flex justify-between items-center w-full px-lg py-sm h-[72px]">
+<!-- Left: Brand/Search Placeholder -->
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="bg-surface-container-low border-outline-variant/20 text-on-surface focus:ring-2 focus:ring-primary/50 focus:border-primary/50 rounded-full pl-10 pr-4 py-1.5 font-body-sm text-body-sm w-64 transition-all duration-300" placeholder="Search insights..." type="text"/>
+</div>
+</div>
+<!-- Middle: Navigation Links -->
+<nav class="flex items-center gap-8 hidden lg:flex">
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-headline-sm text-headline-sm" href="#" style="font-size: 14px;">Workspaces</a>
+<a class="text-on-surface-variant hover:text-primary transition-all duration-300 font-headline-sm text-headline-sm" href="#" style="font-size: 14px;">Activity</a>
+</nav>
+<!-- Right: Actions & Profile -->
+<div class="flex items-center gap-4">
+<button class="px-4 py-1.5 rounded-lg bg-surface-container-high border border-outline-variant/30 text-on-surface font-body-sm text-body-sm hover:bg-surface-container-highest transition-colors">
+                    Share
+                </button>
+<button class="px-4 py-1.5 rounded-lg btn-primary-gradient text-white font-body-sm text-body-sm shadow-[0_0_15px_-5px_#FF5A1F] hover:shadow-[0_0_20px_-5px_#FF5A1F] transition-shadow">
+                    Command
+                </button>
+<div class="h-6 w-px bg-outline-variant/30 mx-2"></div>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">help</span></button>
+<button class="text-on-surface-variant hover:text-primary transition-colors"><span class="material-symbols-outlined">account_circle</span></button>
+</div>
+</header>
+<!-- Page Content: Skill Intelligence Canvas -->
+<main class="flex-1 p-lg flex flex-col gap-md max-w-7xl mx-auto w-full">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-4">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface font-semibold mb-1">Skill Intelligence</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">auto_awesome</span>
+                        AI-driven analysis of your capabilities and trajectory.
+                    </p>
+</div>
+<div class="flex bg-surface-container-low rounded-lg p-1 border border-outline-variant/20">
+<button class="px-3 py-1 text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors">7D</button>
+<button class="px-3 py-1 bg-surface-container-high text-primary font-label-caps text-label-caps rounded-md shadow-sm">30D</button>
+<button class="px-3 py-1 text-on-surface-variant font-label-caps text-label-caps hover:text-primary transition-colors">YTD</button>
+</div>
+</div>
+<!-- AI Observations (Holographic Cards) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Insight 1 -->
+<div class="glass-panel ai-insight-glow rounded-xl p-5 flex flex-col gap-3 group hover:border-primary/30 transition-colors duration-300">
+<div class="flex justify-between items-start">
+<div class="w-8 h-8 rounded-full bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-[18px]">trending_up</span>
+</div>
+<span class="font-label-caps text-label-caps text-primary/80">Shift Detected</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Infrastructure Focus</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-80">You are shifting toward infrastructure-heavy work based on recent commits in 'Project Nexus'.</p>
+</div>
+</div>
+<!-- Insight 2 -->
+<div class="glass-panel ai-insight-glow rounded-xl p-5 flex flex-col gap-3 group hover:border-primary/30 transition-colors duration-300">
+<div class="flex justify-between items-start">
+<div class="w-8 h-8 rounded-full bg-tertiary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary text-[18px]">scatter_plot</span>
+</div>
+<span class="font-label-caps text-label-caps text-tertiary/80">Emerging</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Distributed Systems</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-80">High acceleration in Go and gRPC usage. Expected to reach 'Proficient' within 3 weeks.</p>
+</div>
+</div>
+<!-- Insight 3 -->
+<div class="glass-panel ai-insight-glow rounded-xl p-5 flex flex-col gap-3 group hover:border-primary/30 transition-colors duration-300">
+<div class="flex justify-between items-start">
+<div class="w-8 h-8 rounded-full bg-error-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-error text-[18px]">hourglass_empty</span>
+</div>
+<span class="font-label-caps text-label-caps text-error/80">Decaying</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Legacy React</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant opacity-80">Skill atrophy detected in Class Components. No usage in active workspaces for 60+ days.</p>
+</div>
+</div>
+</section>
+<!-- Bento Grid: Visualizations -->
+<section class="grid grid-cols-1 xl:grid-cols-12 gap-md h-[450px]">
+<!-- Neural Skill Graph (Hero Panel) -->
+<div class="xl:col-span-8 glass-panel rounded-xl flex flex-col overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-surface-container-lowest/90 pointer-events-none z-10"></div>
+<div class="p-5 pb-0 relative z-20 flex justify-between items-center">
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Neural Knowledge Graph</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Real-time mapping of your applied skill taxonomy.</p>
+</div>
+<button class="p-2 rounded-lg hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">fullscreen</span>
+</button>
+</div>
+<!-- 3D Graph Visualization Area -->
+<div class="flex-1 relative w-full h-full bg-[#030303] flex items-center justify-center">
+<!-- Simulated complex 3D node network via a highly stylized prompt image -->
+<img alt="Neural Network Visualization" class="absolute inset-0 w-full h-full object-cover opacity-60 mix-blend-screen" data-alt="A highly complex, futuristic 3D node network visualization floating in a deep black void. Thin, glowing orange and cyan data lines connect glowing spheres of varying sizes. The aesthetic is cyber-minimalist and high-tech, resembling an advanced AI brain or neural network mapping system. The lighting is cinematic, with soft radiant glows emanating from the core nodes against an obsidian background. It feels alive, professional, and deeply analytical." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8-OofuIuI3mFIKY9WFGKhNk7vNaZnqIOXGONJzYsCrgsTonwETqQ5Zub1lX-dcmtPYf-FXArRLNGC5Tc1NVmthAlTYp1Ltgxs6PsRt1eSLOAm7-oMiY-jJec9Grh4ppNead7UNY1N55sRslPJyDBuoXC0JKuP6-9tlR2JLheNRvMZ2xY_xEAjcveilAB34tUXuCaUavdk9LcrXUvyNP22bwsZLA1DLCe1ic0jpavrGkFuKh4dWOrSmLSN6qPGvJDJx4xg5ZCed0Nw"/>
+<!-- Overlay UI elements on the graph -->
+<div class="absolute bottom-6 left-6 z-20 flex gap-4">
+<div class="bg-surface-container/80 backdrop-blur border border-outline-variant/30 rounded-lg p-3 w-48">
+<div class="font-label-caps text-label-caps text-primary mb-1">Core Node</div>
+<div class="font-mono-stats text-mono-stats text-on-surface text-lg">System Arch</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full mt-2">
+<div class="bg-primary h-1 rounded-full w-[85%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Skill Evolution (Radar/Trend) -->
+<div class="xl:col-span-4 glass-panel rounded-xl p-5 flex flex-col relative overflow-hidden">
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-[60px] -z-10 translate-x-1/2 -translate-y-1/2"></div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Skill Evolution</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-6">Capability spread across domains.</p>
+<!-- Radar Chart Visualization Area -->
+<div class="flex-1 relative w-full flex items-center justify-center pb-4">
+<img alt="Radar Chart Evolution" class="absolute inset-0 w-full h-full object-cover opacity-30 mix-blend-luminosity rounded-lg" data-alt="A sleek, modern radar chart (spider chart) visualization over a dark, minimalist background. The chart features angular, geometric shapes filled with a semi-transparent glowing orange gradient. Thin, crisp grid lines in subtle grey define the axes. The overall style is high-end fintech or advanced analytics HUD, perfectly complementing a cyber-minimalist dark theme with deep contrast." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDfqlWVr2RIgrRnLHRc4BA-Pkz9N62LLBrVQpSzpovh6jRPl6q0vYgTmNM0eOcDJhsnnxLM0h6uS1WvdruqToGZiTRn9IbY0dw4FeBy2muxpEpN3dpwutPFynua9dD563kAZo6w2T9EVW2zLqr_-VNqHmYhaAMlt0CFV6lndjRZedO8FJ3bpgUR54plW_dT30BolwU8erX3MpxGIwhcAIhSBlYjL_wyHm7TuZo2eiOD9eYpK68n2ziZZdYGxc-5VHftWpthS4vDpQiv"/>
+<!-- Simulated overlay to make it look integrated -->
+<div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest to-transparent rounded-lg"></div>
+<!-- Custom UI Overlays -->
+<div class="relative z-10 w-full h-full flex flex-col justify-between">
+<div class="flex justify-end">
+<span class="px-2 py-1 bg-surface-container-highest border border-outline-variant/20 rounded text-[10px] text-on-surface-variant font-mono-stats uppercase tracking-widest">Q3 Projection</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-auto">
+<div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">Backend</div>
+<div class="font-mono-stats text-mono-stats text-primary text-xl">92%</div>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-on-surface-variant mb-1">DevOps</div>
+<div class="font-mono-stats text-mono-stats text-on-surface text-xl">78%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Skill Grid Table -->
+<section class="glass-panel rounded-xl overflow-hidden mt-4">
+<div class="p-5 border-b border-outline-variant/20 flex justify-between items-center">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Strongest Domains</h3>
+<button class="text-on-surface-variant hover:text-primary font-body-sm text-body-sm flex items-center gap-1 transition-colors">
+                        View All <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="py-3 px-5 font-label-caps text-label-caps text-on-surface-variant w-1/3">Domain / Tech</th>
+<th class="py-3 px-5 font-label-caps text-label-caps text-on-surface-variant w-1/4">Proficiency Index</th>
+<th class="py-3 px-5 font-label-caps text-label-caps text-on-surface-variant w-1/6">Trend</th>
+<th class="py-3 px-5 font-label-caps text-label-caps text-on-surface-variant w-1/4">Recent Application</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">dns</span>
+</div>
+<div>
+<div class="font-body-md text-on-surface font-medium">Cloud Architecture</div>
+<div class="font-body-sm text-on-surface-variant opacity-70 text-[12px]">AWS, Kubernetes</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<span class="font-mono-stats text-mono-stats text-on-surface">9.4</span>
+<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-[#ff8c66] w-[94%]"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-5">
+<span class="flex items-center gap-1 text-primary text-sm">
+<span class="material-symbols-outlined text-[16px]">call_made</span> +1.2%
+                                    </span>
+</td>
+<td class="py-4 px-5">
+<span class="px-2.5 py-1 bg-surface-container-high border border-outline-variant/20 rounded text-[12px] text-on-surface-variant font-mono-stats">Project Nexus</span>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">api</span>
+</div>
+<div>
+<div class="font-body-md text-on-surface font-medium">API Design</div>
+<div class="font-body-sm text-on-surface-variant opacity-70 text-[12px]">GraphQL, REST</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<span class="font-mono-stats text-mono-stats text-on-surface">8.8</span>
+<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary w-[88%]"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-5">
+<span class="flex items-center gap-1 text-on-surface-variant text-sm">
+<span class="material-symbols-outlined text-[16px]">horizontal_rule</span> 0.0%
+                                    </span>
+</td>
+<td class="py-4 px-5">
+<span class="px-2.5 py-1 bg-surface-container-high border border-outline-variant/20 rounded text-[12px] text-on-surface-variant font-mono-stats">Core Services</span>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/30 transition-colors group">
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-surface-container-high border border-outline-variant/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">storage</span>
+</div>
+<div>
+<div class="font-body-md text-on-surface font-medium">Data Modeling</div>
+<div class="font-body-sm text-on-surface-variant opacity-70 text-[12px]">PostgreSQL, Redis</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-5">
+<div class="flex items-center gap-3">
+<span class="font-mono-stats text-mono-stats text-on-surface">8.1</span>
+<div class="flex-1 h-1.5 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary w-[81%]"></div>
+</div>
+</div>
+</td>
+<td class="py-4 px-5">
+<span class="flex items-center gap-1 text-primary text-sm">
+<span class="material-symbols-outlined text-[16px]">call_made</span> +0.5%
+                                    </span>
+</td>
+<td class="py-4 px-5">
+<span class="px-2.5 py-1 bg-surface-container-high border border-outline-variant/20 rounded text-[12px] text-on-surface-variant font-mono-stats">Analytics DB</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</main>
+</div>
+</body></html>
