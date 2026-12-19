@@ -7,9 +7,9 @@ import User from "@/lib/models/User";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
-  providers: process.env.GOOGLE_CLIENT_ID
-    ? authConfig.providers
-    : [
+  // Google when configured, and always a guest sign-in.
+  providers: [
+        ...authConfig.providers,
         Credentials({
           id: "guest",
           name: "Guest",
@@ -21,7 +21,7 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
             return { id: user._id.toString(), email: user.email, name: user.name };
           },
         }),
-      ],
+  ],
   trustHost: true,
   callbacks: {
     ...authConfig.callbacks,

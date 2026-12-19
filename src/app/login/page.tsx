@@ -28,13 +28,14 @@ const GoogleIcon = () => (
 );
 
 export default function LoginPage() {
-  const [googleLoading, setGoogleLoading] = useState(false);
-  // Without Google keys the server offers a guest sign-in instead.
-  const [provider, setProvider] = useState<"google" | "guest">("google");
-  useEffect(() => { getProviders().then((p) => p && !p.google && p.guest && setProvider("guest")); }, []);
+  const [loading, setLoading] = useState<"google" | "guest" | null>(null);
+  const [hasGoogle, setHasGoogle] = useState(false);
+  useEffect(() => { getProviders().then((p) => setHasGoogle(!!p?.google)); }, []);
 
-  const handleGoogleLogin = async () => {
-    setGoogleLoading(true);
+  const login = async (provider: "google" | "guest") => {
+    // Google's sign-in page refuses to load in a frame: inside an embed it opens in a new tab.
+    if (provider === "google" && window.top !== window.self) { window.open("/login", "_blank"); return; }
+    setLoading(provider);
     await signIn(provider, { callbackUrl: "/onboarding" });
   };
 
@@ -60,13 +61,24 @@ export default function LoginPage() {
             Please authenticate using your neural identity provider to initiate system sequence.
           </p>
           
+          {hasGoogle && (
+            <Button 
+              onClick={() => login("google")}
+              disabled={!!loading}
+              className="w-full h-16 rounded-2xl bg-primary hover:bg-accent text-lg font-bold gap-4 shadow-[0_0_30px_rgba(255,90,31,0.2)] transition-all duration-500"
+            >
+              {loading === "google" ? <Loader2 className="w-6 h-6 animate-spin" /> : <GoogleIcon />}
+              <span>Continue with Google</span>
+            </Button>
+          )}
           <Button 
-            onClick={handleGoogleLogin}
-            disabled={googleLoading}
-            className="w-full h-16 rounded-2xl bg-primary hover:bg-accent text-lg font-bold gap-4 shadow-[0_0_30px_rgba(255,90,31,0.2)] transition-all duration-500"
+            onClick={() => login("guest")}
+            disabled={!!loading}
+            variant={hasGoogle ? "outline" : "default"}
+            className={hasGoogle ? "w-full h-12 rounded-2xl font-bold gap-3" : "w-full h-16 rounded-2xl bg-primary hover:bg-accent text-lg font-bold gap-4 shadow-[0_0_30px_rgba(255,90,31,0.2)] transition-all duration-500"}
           >
-            {googleLoading ? <Loader2 className="w-6 h-6 animate-spin" /> : provider === "google" ? <GoogleIcon /> : null}
-            <span>{provider === "google" ? "Continue with Google" : "Continue as guest"}</span>
+            {loading === "guest" && <Loader2 className="w-5 h-5 animate-spin" />}
+            <span>Continue as guest</span>
           </Button>
         </div>
 
