@@ -1,17 +1,19 @@
 import mongoose from 'mongoose';
 
-const MONGODB_URI = process.env.MONGODB_URI!;
-
-if (!MONGODB_URI) {
-  throw new Error(
-    'Please define the MONGODB_URI environment variable inside .env.local'
-  );
-}
-
+// MONGODB_URI if set; otherwise an in-memory MongoDB so the app runs with no database account.
+// shortcut: in-memory data is lost on restart, set MONGODB_URI for real use.
 let cached = (global as any).mongoose;
 
 if (!cached) {
   cached = (global as any).mongoose = { conn: null, promise: null };
+}
+
+async function resolveUri() {
+  if (process.env.MONGODB_URI) return process.env.MONGODB_URI;
+  const { MongoMemoryServer } = await import('mongodb-memory-server');
+  const server = await MongoMemoryServer.create();
+  console.info('No MONGODB_URI: using an in-memory MongoDB');
+  return server.getUri('recallos');
 }
 
 async function dbConnect() {
@@ -24,9 +26,7 @@ async function dbConnect() {
       bufferCommands: false,
     };
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongoose) => {
-      return mongoose;
-    });
+    cached.promise = resolveUri().then((uri) => mongoose.connect(uri, opts));
   }
 
   try {

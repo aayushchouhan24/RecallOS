@@ -21,15 +21,16 @@ RecallOS is an AI-powered memory layer for high-performance builders. It convert
    npm install
    ```
 
-2. **Environment Setup**:
-   Create a `.env.local` file with:
-   ```env
-   MONGODB_URI=your_mongodb_uri
-   AWS_REGION=your_region
-   AWS_ACCESS_KEY_ID=your_key
-   AWS_SECRET_ACCESS_KEY=your_secret
-   JWT_SECRET=your_jwt_secret
-   ```
+2. **Environment Setup** (all optional):
+   It runs with no accounts. Put any of these in `.env.local` to use the real services:
+
+   | Variable | If set | If not set |
+   |---|---|---|
+   | `MONGODB_URI` | your MongoDB | in-memory MongoDB (reset on restart) |
+   | `APP_AWS_REGION`, `APP_AWS_ACCESS_KEY_ID`, `APP_AWS_SECRET_ACCESS_KEY`, `BEDROCK_MODEL_ID` | Amazon Bedrock extracts the work intelligence | a built-in rule-based extractor |
+   | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Sign in with Google | "Continue as guest" |
+   | `OBSCURA_SERVER_IP`, `OBSCURA_X_API_KEY` | remote browser for evidence capture | not used |
+   | `AUTH_SECRET` | signs session cookies | **required in production**; a fixed dev-only value locally |
 
 3. **Development**:
    ```bash

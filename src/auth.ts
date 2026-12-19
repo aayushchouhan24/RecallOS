@@ -1,11 +1,28 @@
 import NextAuth from "next-auth";
+import Credentials from "next-auth/providers/credentials";
+import { randomUUID } from "crypto";
 import { authConfig } from "./auth.config";
 import dbConnect from "@/lib/dbConnect";
 import User from "@/lib/models/User";
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
-  secret: process.env.AUTH_SECRET,
+  providers: process.env.GOOGLE_CLIENT_ID
+    ? authConfig.providers
+    : [
+        Credentials({
+          id: "guest",
+          name: "Guest",
+          credentials: {},
+          // Every guest gets a fresh account to try the app with.
+          async authorize() {
+            await dbConnect();
+            const user = await User.create({ email: `guest-${randomUUID()}@recallos.local`, name: "Guest" });
+            return { id: user._id.toString(), email: user.email, name: user.name };
+          },
+        }),
+      ],
+  trustHost: true,
   callbacks: {
     ...authConfig.callbacks,
     async signIn({ user, account }) {

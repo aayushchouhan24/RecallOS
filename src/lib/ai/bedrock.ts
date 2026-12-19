@@ -1,4 +1,5 @@
 import { BedrockRuntimeClient, InvokeModelCommand } from "@aws-sdk/client-bedrock-runtime";
+import { extractLocally } from "./local";
 
 const client = new BedrockRuntimeClient({
   region: process.env.APP_AWS_REGION || "us-east-1",
@@ -9,6 +10,8 @@ const client = new BedrockRuntimeClient({
 });
 
 export async function extractWorkIntelligence(rawInput: string) {
+  // No AWS credentials: use the rule-based extractor so the app still works.
+  if (!process.env.APP_AWS_ACCESS_KEY_ID || !process.env.APP_AWS_SECRET_ACCESS_KEY) return extractLocally(rawInput);
   const modelId = process.env.BEDROCK_MODEL_ID || "us.amazon.nova-pro-v1:0";
   
   const prompt = `

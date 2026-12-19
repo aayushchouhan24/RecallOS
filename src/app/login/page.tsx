@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ShieldCheck, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { signIn } from "next-auth/react";
+import { signIn, getProviders } from "next-auth/react";
 
 const GoogleIcon = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5">
@@ -29,10 +29,13 @@ const GoogleIcon = () => (
 
 export default function LoginPage() {
   const [googleLoading, setGoogleLoading] = useState(false);
-  
+  // Without Google keys the server offers a guest sign-in instead.
+  const [provider, setProvider] = useState<"google" | "guest">("google");
+  useEffect(() => { getProviders().then((p) => p && !p.google && p.guest && setProvider("guest")); }, []);
+
   const handleGoogleLogin = async () => {
     setGoogleLoading(true);
-    await signIn("google", { callbackUrl: "/onboarding" });
+    await signIn(provider, { callbackUrl: "/onboarding" });
   };
 
   return (
@@ -62,8 +65,8 @@ export default function LoginPage() {
             disabled={googleLoading}
             className="w-full h-16 rounded-2xl bg-primary hover:bg-accent text-lg font-bold gap-4 shadow-[0_0_30px_rgba(255,90,31,0.2)] transition-all duration-500"
           >
-            {googleLoading ? <Loader2 className="w-6 h-6 animate-spin" /> : <GoogleIcon />}
-            <span>Continue with Google</span>
+            {googleLoading ? <Loader2 className="w-6 h-6 animate-spin" /> : provider === "google" ? <GoogleIcon /> : null}
+            <span>{provider === "google" ? "Continue with Google" : "Continue as guest"}</span>
           </Button>
         </div>
 

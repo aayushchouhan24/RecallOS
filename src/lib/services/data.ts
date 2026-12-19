@@ -1,3 +1,4 @@
+import mongoose from "mongoose";
 import dbConnect from "@/lib/dbConnect";
 import Task from "@/lib/models/Task";
 import Project from "@/lib/models/Project";
@@ -20,7 +21,7 @@ export async function getDashboardStats(userId: string) {
     Project.countDocuments({ createdBy: userId }),
     Skill.countDocuments({ createdBy: userId }),
     Task.aggregate([
-      { $match: { createdBy: userId } },
+      { $match: { createdBy: new mongoose.Types.ObjectId(userId) } }, // aggregate does not cast strings
       { $group: { _id: null, avgImpact: { $avg: "$impactScore" } } }
     ])
   ]);
